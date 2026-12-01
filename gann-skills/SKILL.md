@@ -1,0 +1,39 @@
+---
+name: gann-skills
+description: Authenticated W.D. Gann primary-source methodology library (1909 Ticker Interview, Truth of the Stock Tape, How to Make Profits in Commodities, 45 Years in Wall Street, Master Stock & Commodity Courses) combined with SutraScale Indian-market guardrails (strictly excluding gold, silver, and bullion) and Quadrant I drafting rules.
+---
+
+# Authenticated W.D. Gann Skills & SutraScale Reference Library
+
+This skill consolidates primary, authenticated W.D. Gann methodologies for Indian financial markets and the **W.D. Gann Drafting Desk / SutraScale** architecture.
+
+---
+
+## Mandatory Project & Market Guardrails
+
+1. **Market Scope (Strict Bullion Exclusion)**:
+   - Permitted: **NSE/BSE indices**, **Nifty 50 options**, **MCX energy futures** (Crude Oil, Natural Gas), and **MCX base metals futures** (Copper, Zinc, Aluminium, Lead).
+   - **Absolute Exclusion**: Strictly exclude **gold, silver, and all bullion instruments** across all analysis, calculations, backtests, and UI displays.
+2. **Drafting Geometry & Viewport Guardrails**:
+   - **Origin**: Permanently fixed at `(0, 0)` in **Quadrant I** (`+x >= 0`, `+y >= 0`).
+   - **Price Floor**: Strictly non-negative (`>= 0`).
+   - **Framing**: Preserve `+10%` dynamic upper ceiling headroom above active highs, `20%` bottom viewport cushion below the `0` baseline, symmetric vertical centering in Auto-Fit Y, custom `₹/sq` scale input lock, and the live top-right `1/8-inch (x, y)` corner readout box.
+   - **Manual Seeds**: Strictly user-controlled `(time, price)` seeds with `1M → 1W → 1D` drilldown precision and **zero automatic seed overrides**.
+3. **Auto-Save Rule (Continuous Gann Knowledge Expansion)**:
+   - Whenever a new authenticated W.D. Gann skill, rule, or formula is learned or verified in any future session, **automatically save it** as a structured markdown file inside `~/.gemini/config/skills/gann-skills/references/`, update the Reference Index below in `SKILL.md`, and mirror it to `D:\ANTIGRAVITY PROJECT FOLDER\AI SKILLS\GLOBAL_SKILL_LIBRARY\gann-skills\`.
+
+---
+
+## Authenticated Reference Index
+
+Read the specific reference file(s) below as needed for the task at hand:
+
+| # | Reference File | Core Topics Covered |
+| :-: | :--- | :--- |
+| 01 | `references/01_law_of_vibration_angles.md` | Law of Vibration (1909), true squared charts, `1×1 (45°)`, `2×1`, `1×2`, `1×4`, `1×8` angles, plus SutraScale rules (manual seeds, `1M→1W→1D` drilldown, `ΔPrice/ΔTime`, `±0.5%` wick touches, fatal breach penalties, Geometric R-Squared scoring). |
+| 02 | `references/02_squaring_price_and_time.md` | Squaring price units with time units: base price to time, prior swing range to time, and prior time duration to next price range. |
+| 03 | `references/03_resistance_eighths_thirds.md` | Rule of Eighths (`1/8` through `8/8`, `50%` gravity balance), extended multiples (`0.125 × k`), and Rule of Thirds (`1/3` and `2/3`). |
+| 04 | `references/04_swing_charts_form_reading.md` | Mechanical Gann swing charts (Major, Intermediate 3-bar, Minor trends), overbalancing of price/time, 4th-time breakout rule, and wave/section counts. |
+| 05 | `references/05_time_cycles_seasonal.md` | `360°` / `365`-day seasonal divisions (`30, 45, 60, 90, 144, 180, 270, 360` days), equinox/solstice dates, major high/low anniversaries, and `5/10/20`-year cycles. |
+| 06 | `references/06_master_charts_sq9_hexagon.md` | Square of Nine spiral root degree rotations (`45°, 90°, 180°, 270°, 360°`) and Hexagon Chart (`60°/120°/180°`) principles. |
+| 07 | `references/07_risk_and_money_management.md` | Gann's strict stop-loss rule, zero averaging of losses, capital division & risk sizing, trailing profit protection, and trend-following discipline. |
