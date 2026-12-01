@@ -37,3 +37,4 @@ Read the specific reference file(s) below as needed for the task at hand:
 | 05 | `references/05_time_cycles_seasonal.md` | `360°` / `365`-day seasonal divisions (`30, 45, 60, 90, 144, 180, 270, 360` days), equinox/solstice dates, major high/low anniversaries, and `5/10/20`-year cycles. |
 | 06 | `references/06_master_charts_sq9_hexagon.md` | Square of Nine spiral root degree rotations (`45°, 90°, 180°, 270°, 360°`) and Hexagon Chart (`60°/120°/180°`) principles. |
 | 07 | `references/07_risk_and_money_management.md` | Gann's strict stop-loss rule, zero averaging of losses, capital division & risk sizing, trailing profit protection, and trend-following discipline. |
+| 08 | `references/08_custom_angles_smart_latch.md` | Individual custom Gann angles (`1*1`–`1*8`, Buy/Sell, fixed per-angle color map), any-candle Weak Magnet (`20px`) nearest High/Low latch, `Ctrl` free-point bypass, live ghost preview, and per-angle coordinate editing. |
