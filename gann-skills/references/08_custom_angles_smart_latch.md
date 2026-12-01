@@ -48,6 +48,13 @@ Draw **one angle at a time** in either **Buy Trend (`▲`)** or **Sell Trend (`�
 4. **Live Pre-Click Preview & Individual Management**:
    - Displays a target highlight ring (`HIGH` / `LOW` / `FREE`), coordinate badge, and dashed ghost ray before clicking.
    - Lists every placed angle individually with **Show/Hide**, inline **Edit (`Col`, `Price ₹`)**, and **Delete** controls.
+5. **Individual On-Graph Selection & Single-Angle Deletion**:
+   - **Perpendicular Hit-Testing (`~9 px`)**: Outside Draw Mode and Seed Mode, hovering within `~9 px` of any visible ray highlights the single closest ray with a glow and compact hover badge (`Label | Date @ ₹Price | Click to select`).
+   - **Bidirectional Sync**: Clicking a ray sets `selectedAngleId`, renders a thicker glowing highlight + prominent anchor ring, and scrolls/highlights its matching row in `CustomAnglePanel`; hovering/clicking a row in `CustomAnglePanel` highlights the corresponding ray on `GannCanvas`. Clicking empty canvas (`< 4 px` movement) clears selection without interfering with panning.
+   - **Three Direct Single-Angle Deletion Paths** (never wiping other angles or manual seeds):
+     1. Compact floating chart selection pill (`Edit`, `Hide`, `Delete`).
+     2. Pressing `Delete` or `Backspace` while `selectedAngleId` is active (ignored inside text/number inputs).
+     3. Right-clicking directly on any drawn ray to open a minimal context menu (`Edit Anchor`, `Hide Angle`, `Delete Angle`).
 
 ---
 
