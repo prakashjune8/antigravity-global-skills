@@ -77,11 +77,19 @@ Gann tracked **8 fixed solar-year turning windows** (allowing `±1–2` trading 
 
 ---
 
-## 5. Clutter-Free `T+no` + Calendar Day X-Axis Integration & Guardrails
+## 5. Dual X-Axis Display Modes, Color-Coded Highlights & Guardrails
 
-1. **Clutter-Free X-Axis Milestone Display**:
-   - Keep the standard horizontal ruler crisp with **`T+col`** (trading-bar grid column) and **Calendar Day** readouts.
-   - Surface time-cycle milestone tags (`45d`, `90d`, `144d`, `180d`, `365d Anniv.`, `Seasonal`) **only at active cycle hit bars** via a clean toggle inside **`🗂 Overlays ▾`** so the X-axis never crowds or overlaps.
-2. **Non-Negotiable Project & Market Guardrails**:
+1. **Dual X-Axis Time Display (Inside `🗂 Overlays ▾`)**:
+   - **`T+no Only`**: Displays clean elapsed grid-column units from origin (`0" [T+0]`, `1" [T+8]`, etc.).
+   - **`Calendar Dates`**: Displays collision-safe calendar date labels (automatically spaced by minimum pixel gap so labels never overlap at any zoom level).
+   - **`T+no + Key Dates`**: Keeps the clean `T+no` baseline AND stamps color-coded calendar date pills ONLY on active highlighted important dates.
+   - **Always-On Cursor Readout**: Hovering anywhere on the chart always displays **both exact `T+no` and exact Calendar Date** in the floating crosshair badge and active X-axis cursor tag.
+2. **Color-Coded Important Date Categories (Individual ON/OFF Toggles in `🗂 Overlays ▾`)**:
+   - **Short-Term Corrections** (`7..90d` from active seed): `#D97706` (Orange)
+   - **Seasonal Change Dates** (`Mar 21, Jun 21-22, Sep 23, Dec 21-22` + `Feb 5, May 6, Aug 8, Nov 8`): `#059669` (Green)
+   - **Anniversary Dates** (`365`-day echoes `±1–2d` from manual seeds): `#2563EB` (Blue)
+   - **Long-Duration Cycles** (`120, 144, 180, 270, 360d`): `#7C3AED` (Violet)
+   - **Custom Pinned Dates** (user-added `YYYY-MM-DD` dates): `#0D9488` (Teal)
+3. **Non-Negotiable Project & Market Guardrails**:
    - **Indian Markets Only**: NSE/BSE indices, Nifty 50 options, MCX energy (Crude Oil, Natural Gas), and MCX base metals (Copper, Zinc, Aluminium, Lead) — **strictly excluding gold, silver, and bullion**.
    - **Drafting Geometry**: Origin permanently fixed at `(0, 0)` in Quadrant I (`+x >= 0, +y >= 0`), strictly non-negative prices (`>= 0`), `+10%` dynamic upper ceiling headroom, `20%` bottom viewport cushion below `0`, custom `₹/sq` scale input lock, top-layer `BASE-UNIT (1/8" SQ)` corner readout, and untouched manual `(time, price)` seeds.
