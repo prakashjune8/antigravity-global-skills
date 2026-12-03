@@ -26,7 +26,8 @@ Use this skill when modernizing dense desktop toolbars, eliminating multi-row ch
 2. **Zen / Full-Canvas Focus Mode (`⛶ Zen`)**:
    - Provide a one-click **Zen Mode** toggle that hides the top toolbar, bottom Water-Flow strip, and secondary HUD chrome to dedicate the maximum screen area to live chart reading and angle analysis.
    - Display a tiny, unobtrusive floating **`Exit Zen (Esc)`** pill in the corner so the user can return to full controls instantly.
-   - Keep the **top-right `1/8-inch (x, y)` corner readout** visible (or cleanly preserved) so active scale awareness is never lost.
+   - Keep the **top-right `BASE-UNIT (1/8" SQ)` corner readout** on the **top-most UI layer (`zIndex: 110`)** above canvas candles, overlays, and angle rays, docked cleanly below/beside the top bar and `[x, y]` coordinate pill so readouts never overlap.
+   - Include a persisted one-click **Transparent / Opaque** toggle directly on the `BASE-UNIT (1/8" SQ)` card (and mirrored inside `⚖️ Scaling ▾`) so users can switch between a semi-transparent backdrop (keeping candles and `1/8"` grid lines visible underneath) and a solid high-contrast opaque card.
 
 ---
 
