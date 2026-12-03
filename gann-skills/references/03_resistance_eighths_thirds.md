@@ -48,8 +48,22 @@ Gann ranked resistance strength in descending order:
 
 ---
 
-## 4. Application & Guardrails
+## 4. Organized 5-Category Gann Harmonic Scale Taxonomy (`₹/sq`)
+
+For consistent scaling across the **Scaling Menu**, **SutraScale Harmonic Sweep**, and squared drafting grids on Indian markets:
+
+| Category | Exact Harmonic Scales (`₹/sq`) | Primary Application |
+| :--- | :--- | :--- |
+| **1. Divisions of 100** | Eighths: `12.5 (1/8)`, `25 (2/8)`, `37.5 (3/8)`, `50 (4/8)`, `62.5 (5/8)`, `75 (6/8)`, `87.5 (7/8)`, `100 (8/8)` · Thirds: `33.3333 (1/3)`, `66.6667 (2/3)` | Core Gann base-100 harmonic scales for Nifty 50 and major index swings. |
+| **2. Fine Fractions (`1/16` & `1/32`)** | `3.125 (1/32 of 100)`, `6.25 (1/16 of 100)`, `9.375 (3/32)`, `18.75 (3/16)` | Intraday charts, lower-priced equities, and tight MCX energy/base-metal ranges. |
+| **3. Round Steps** | `10`, `20` | Clean decimal scaling for broad index and commodity comparisons. |
+| **4. Square Numbers (`n²`)** | `4 (2²)`, `9 (3²)`, `16 (4²)`, `25 (5²)`, `36 (6²)`, `49 (7²)`, `64 (8²)`, `81 (9²)`, `100 (10²)`, `121 (11²)`, `144 (12²)` + custom `n²` | Natural square-root vibration resonance aligned with Square of Nine & Master Square of 144. |
+| **5. Custom `₹/sq` Scales** | Direct positive numeric input (up to 4-decimal precision) with explicit lock | Bespoke instrument calibration locked against Auto-Fit Y overwrites until toggled back. |
+
+---
+
+## 5. Application & Guardrails
 
 - **Indian Markets Only**: NSE/BSE indices, Nifty 50 options, MCX energy & base metals futures — **strictly excluding gold, silver, and bullion**.
-- **Quadrant I & Non-Negative Floor**: All range calculations remain strictly non-negative (`Low >= 0`, origin fixed at `(0, 0)`), with `+10%` upper ceiling headroom above active highs and `20%` bottom cushion below `0`.
-- **SutraScale Integration**: Harmonic candidate scales (`12.5, 25, 33.33, 37.5, 50, 66.66, 75, 87.5, 100`) and `0.125 × k` subdivisions are directly tested in the SutraScale Vibration Module.
+- **Quadrant I & Non-Negative Floor**: All range calculations remain strictly non-negative (`Low >= 0`, origin fixed at `(0, 0)`), with `+10%` upper ceiling headroom above active highs, `20%` bottom cushion below `0`, top-right `1/8-inch (x, y)` corner readout, and untouched manual `(time, price)` seeds (`1M → 1W → 1D` drilldown).
+- **SutraScale Integration**: All 5 categories (Divisions of 100, Fine Fractions, Round Steps, Square Numbers, and Custom Scales) are swept and rank-scored directly in `SutraScaleEngine.ts`.
