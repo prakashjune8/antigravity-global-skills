@@ -1,68 +1,64 @@
 ---
 name: desktop-app-builder
-description: End-to-end 6-stage workflow for designing, implementing, verifying, packaging into standalone Windows executables (.exe), and handing over desktop applications with zero errors, low RAM overhead, and clean GitHub synchronization. Use when building, upgrading, or shipping Windows desktop apps (PyWebView, CustomTkinter, PyQt, Electron, or React/TypeScript + Python hybrids).
+description: End-to-end 6-stage workflow for designing, implementing, verifying, packaging into standalone Windows executables (.exe) using 2026 PyInstaller 6.x + Vite/React + PyWebView best practices, and handing over desktop applications with zero errors, low RAM overhead, locked-file recovery, and clean GitHub synchronization.
+version: "2026.12"
+updated: "2026-12-04"
 ---
 
-# Desktop App Execution & Completion Skill (6-Stage Workflow)
+# Desktop App Execution & Packaging Skill (6-Stage Workflow — 2026 Standards)
 
-Follow this disciplined 6-stage workflow whenever building, modifying, or shipping a Windows desktop application from start to finish.
+Follow this disciplined 6-stage workflow whenever building, modifying, or shipping a Windows desktop application (PyWebView + Vite/React + TypeScript + Python/DuckDB) from start to finish.
 
 ---
 
 ## Stage 1 — Scope & Modular Design
 
-Before editing any code:
-1. **Decompose Into Isolated Modules**: Separate UI presentation, state management, domain/math engines, data ingestion/storage, and desktop shell wrappers into loosely coupled modules with explicit interfaces.
-2. **Enforce One-Way Data Pipelines**: Route data strictly in one direction:
-   `ingest -> normalize -> validate -> store -> render`
-3. **Define Invariants Upfront**: Document non-negotiable domain constraints (e.g., coordinate bounds, data filters, user-controlled overrides) before touching source files so downstream changes never silently break them.
+1. **Decompose Into Isolated Modules**: Separate UI presentation, Zustand state, domain/math engines (`SutraScaleEngine`, `CustomAngleEngine`, `TimeCycleEngine`), DuckDB data storage (`vault_manager.py`), and desktop shell (`desktop_app.py`).
+2. **Enforce One-Way Data Pipelines**: `ingest -> normalize -> validate -> store (timeframe-isolated) -> render`.
+3. **Lock Core Invariants Upfront**: Preserve Quadrant I origin at `(0, 0)` (`+x >= 0, +y >= 0`), non-negative prices (`>= 0`), `+10%` dynamic upper ceiling headroom, `20%` bottom viewport cushion, custom `₹/sq` scale input, top-layer `1/8-inch (x, y)` corner readout, manual `(time, price)` seeds (`1M → 1W → 1D`), and strict exclusion of gold, silver, and bullion.
 
 ---
 
 ## Stage 2 — Incremental Implementation
 
-1. **One Milestone at a Time**: Implement and complete a single focused milestone before moving to the next.
-2. **Zero Regressions**: Do not alter or break existing working modules outside the milestone's scope.
-3. **No Dead Placeholders**: Never leave half-wired buttons, stubbed handlers, unused imports, or broken UI controls behind. Every visible control must be wired end-to-end.
+1. **One Milestone at a Time**: Complete and verify one focused milestone before moving to the next.
+2. **Zero Regressions & Zero Dead Placeholders**: Never break working modules or leave unwired buttons/handlers behind.
 
 ---
 
 ## Stage 3 — Resource & Memory Guardrails
 
-1. **No Short-Interval Polling**: Avoid continuous few-second background polling loops that bloat RAM and wake the CPU unnecessarily. Prefer event-driven triggers or scheduled checkpoints (e.g., on app open, periodic multi-hour intervals, and on app close).
-2. **Low RAM Footprint**: Virtualize or frustum-cull large datasets, bound in-memory caches, and avoid duplicating large arrays across IPC boundaries.
-3. **Separate User Data from App Binaries**: Keep user databases (e.g., DuckDB/SQLite), drop-in folders, logs, and config files strictly outside the compiled executable and temporary PyInstaller `_MEI` extraction directories.
-4. **Clean Startup & Shutdown Hooks**: Ensure background threads, file handles, and database connections initialize gracefully on launch and flush/close cleanly on exit.
+1. **No Short-Interval Polling**: Use 3-point scheduled syncs (App Open, Every 3 Hours, App Close) instead of frequent background polling loops.
+2. **Low RAM Footprint**: Frustum-cull canvas rendering, use dirty-rectangle crosshair erasure, and keep user databases (`D:\GannMarketVault`), logs, and configs strictly outside the compiled `.exe` and `_MEIPASS` temp directories.
 
 ---
 
 ## Stage 4 — Automated Verification Gate
 
-After every substantive feature change, run the full verification gate until **0 errors** remain:
-1. **Static Type-Checking**: Run `npx tsc --noEmit` (for TypeScript frontends) and/or Python syntax/type checks.
-2. **Production Bundling**: Run `npm run build` (Vite/Webpack) and confirm clean asset emission into `dist/`.
-3. **Targeted Functional Checks**: Verify key edge cases, math invariants, and runtime paths (no silent NaN/Infinity propagation, no broken IPC bridges).
-4. **Never Ship on Red**: Fix every compiler, bundler, or runtime error before proceeding to Stage 5.
+Never ship on red. After every substantive change, run until **0 errors** remain:
+1. **Type-Checking**: `npx tsc --noEmit` (prepend portable Node runtime path on Windows if needed).
+2. **Production Bundling**: `npm run build` (Vite emits relative-path assets into `dist/`).
+3. **Backend / Storage Smoke Tests**: Verify DuckDB queries, timeframe isolation, and bullion exclusion guards return exact expected results.
 
 ---
 
-## Stage 5 — Standalone Packaging
+## Stage 5 — Standalone Windows Packaging (2026 PyInstaller 6.x + Vite/React + PyWebView)
 
-1. **Locked-Process Recovery (Windows)**: Before rebuilding a Windows `.exe`, gracefully stop any running instance of the executable so PyInstaller can overwrite it cleanly:
-   `Stop-Process -Name '<AppName>' -Force -ErrorAction SilentlyContinue`
-2. **Unified Build Pipeline**: Package cleanly into a standalone Windows `.exe` (e.g., PyInstaller `--onefile --noconsole`) including:
-   - Compiled frontend bundle (`--add-data=dist;dist`)
-   - Custom application icon (`.ico`)
-   - All required `--hidden-import` and search-path hooks
-3. **Artifact Integrity Check**: Confirm the compiled `.exe` exits with code `0`, verify its output path and non-zero file size, and verify desktop shortcuts/launchers point to the updated binary.
+1. **Vite Relative Asset Paths**: Set `base: './'` in `vite.config.ts` so `pywebview` (WebView2/EdgeChromium) loads local JS/CSS bundles cleanly from `sys._MEIPASS` or a local loopback server.
+2. **Spec-Driven PyInstaller 6.x Build**:
+   - Maintain a versioned `.spec` file (e.g., `Gann_Drafting_Desk_v1.spec`) with explicit `datas` (`dist`), custom `.ico`, and Windows `pywebview` hidden imports (`clr`, `webview.platforms.winforms`, `duckdb`, `vault_manager`).
+   - Always resolve bundled runtime assets via `sys._MEIPASS` with fallback to `os.path.abspath(".")` for dev mode.
+3. **Windows Locked-File Recovery (`WinError 5` Prevention)**:
+   - Before invoking PyInstaller, stop any running instance of the `.exe` and pause briefly so Windows releases the file handle:
+     `Stop-Process -Name '<AppName>' -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2`
+   - Run `python -m PyInstaller --noconfirm --distpath='<OutDir>' --workpath='<WorkDir>' '<App>.spec'` and confirm exit code `0`.
+4. **Startup & Windows Defender Reliability**:
+   - Keep `--onefile --noconsole` for single-click portability, or consider `--onedir` + Inno Setup if Defender `_MEIPASS` extraction latency becomes noticeable on end-user machines.
+   - Always verify the final `.exe` path, non-zero size, and clean launch without console popups.
 
 ---
 
 ## Stage 6 — Version Control & Plain-English Handover
 
-1. **Inspect & Commit**: Check `git status`, stage only intentional project changes (respecting `.gitignore` for build artifacts, caches, and user databases), and commit with a clear milestone message.
-2. **Push & Sync**: Push to the active remote branch and run the global GitHub synchronization script when applicable.
-3. **Plain-English Handover**: Report concisely to the user in clear, non-technical English:
-   - What was built or improved
-   - What verification checks passed (`0` errors)
-   - Confirmation of the packaged `.exe` and GitHub sync
+1. **Commit & Push**: Stage only intentional source changes (ignoring `build/`, `dist/`, `__pycache__/`, `.duckdb`), commit with a clear message, push to `origin`, and run `auto_project_github_sync.py`.
+2. **Plain-English Handover**: Summarize clearly for the user what changed, what checks passed (`0` errors), and confirm the updated `.exe` and GitHub sync.

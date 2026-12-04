@@ -1,6 +1,8 @@
 ---
 name: gann-skills
 description: Authenticated W.D. Gann primary-source methodology library (1909 Ticker Interview, Truth of the Stock Tape, How to Make Profits in Commodities, 45 Years in Wall Street, Master Stock & Commodity Courses) combined with SutraScale Indian-market guardrails (strictly excluding gold, silver, and bullion) and Quadrant I drafting rules.
+version: "2026.12"
+updated: "2026-12-04"
 ---
 
 # Authenticated W.D. Gann Skills & SutraScale Reference Library
@@ -39,5 +41,6 @@ Read the specific reference file(s) below as needed for the task at hand:
 | 07 | `references/07_risk_and_money_management.md` | Gann's strict stop-loss rule, zero averaging of losses, capital division & risk sizing, trailing profit protection, and trend-following discipline. |
 | 08 | `references/08_custom_angles_smart_latch.md` | Full 15-angle custom Gann drawing (`8*1..2*1` Steep, `1*1` Balance, `1*2..1*8` Slow + custom `P*T`, Buy/Sell, fixed 15-color palette), any-candle Weak Magnet (`20px`) nearest High/Low latch, `Ctrl` free-point bypass, live ghost preview, and per-angle coordinate editing. |
 | 09 | `references/09_gann_chart_overlays.md` | Gann chart overlays: normalized price-time grids, mechanical swing overlays over candles, multi-timeframe (`1M→1W→1D`) turning-point context, time-cycle/anniversary markers (as probability frameworks), and per-layer clutter-free visibility rules. |
-| 11 | `references/11_gann_transparent_overlay_sheet.md` | Gann Transparent Overlay Sheets: General standard sheets (Square of 52, 90, 144, Circle of 360) AND Custom user-defined transparent sheets (custom price/time spans, 8ths/12ths/16ths subdivisions, selectable 1*1..8*1 / 1*2..1*8 rays, saved presets, 15%–60% opacity). |
+| 10 | `references/10_gann_master_rules_28_checklist.md` | W.D. Gann Master Trading Rules (24/28 Rules), Volume confirmation, Lost-Motion tolerance (`±0.5%` / `±1–2d`), Overbalancing of Price & Time, 4th-Time Breakout, and Capital Protection discipline. |
+| 11 | `references/11_gann_transparent_overlay_sheet.md` | Gann Transparent Overlay Sheets: General standard sheets (Square of 52, 90, 144, Circle of 360) AND Custom user-defined transparent sheets (custom price/time spans, 8ths/12ths/16ths subdivisions, selectable 1*1..8*1 / 1*2..1*8 rays, saved presets, 15%–60% opacity, 2026 UI blueprint). |
 | 12 | `references/12_time_cycles_seasonal_anniversaries.md` | Gann Time-Cycle Durations (`7, 9, 11, 13, 18, 22, 27, 30, 33, 45, 52, 60, 90` short-term + `120, 144, 180, 270, 360` & `7/10/20/30/49-50/60`-yr cycles), Seasonal Change Dates (`Mar 21, Jun 21-22, Sep 23, Dec 21-22`, `Feb 5, May 6, Aug 8, Nov 8`, Early-Jan rule), `365`-day Anniversary echoes, and clutter-free `T+no` + Calendar Day X-axis rules. |

@@ -1,3 +1,8 @@
+---
+updated: "2026-12-04"
+version: "2026.12"
+---
+
 # 11 — Gann Transparent Overlay Sheets (Standard & Custom User-Defined)
 
 > **Primary Basis**: W.D. Gann's Master Transparent Cellophane/Vellum Overlays (*W.D. Gann Master Stock Market & Commodity Courses*, *How to Make Profits in Commodities*) adapted for digital Quadrant I precision drafting on Indian markets.
@@ -58,3 +63,15 @@ Beyond the four classical master squares, traders often need bespoke transparent
 5. **Indian Market Scope (Strict Bullion Exclusion)**:
    - Apply strictly to **NSE/BSE indices**, **Nifty 50 options**, **MCX energy futures** (Crude Oil, Natural Gas), and **MCX base metals futures** (Copper, Zinc, Aluminium, Lead).
    - **Absolute Exclusion**: Strictly exclude **gold, silver, and all bullion instruments** across all standard sheets, custom presets, and studies.
+
+---
+
+## 4. 2026 Desktop UI & Canvas Implementation Blueprint
+
+1. **Dedicated Controls Inside `🗂 Overlays ▾`**:
+   - **Standard Sheet Selector**: Quick ON/OFF pills for `Square of 52`, `Square of 90`, `Square of 144`, and `Circle of 360`, anchored to the active manual seed (`L` / `H`) or user-clicked candle High/Low.
+   - **Custom Sheet Builder**: Compact inline inputs for custom Price Span (`ΔP`), Time Span (`ΔT`), Subdivision Grid (`8ths`, `12ths`, `16ths`), selectable angle rays (`8*1..2*1`, `1*1`, `1*2..1*8`), and **Save / Recall / Delete Preset** (persisted in `localStorage`).
+   - **Opacity Slider (`15% – 60%`)**: Live slider updating `ctx.globalAlpha` without recomputing candle geometry.
+2. **Canvas Layer Ordering (`GannCanvas.tsx`)**:
+   - Render transparent sheets on **Layer 2 (Chart Canvas)** strictly *behind* individual Custom Gann Angles and *above* the K&E 8×8 grid, hardware-clipped to Quadrant I (`x >= pan.x`, `y <= pan.y`, `price >= 0`).
+   - Keep the top-layer Transparent/Opaque `BASE-UNIT (1/8" SQ)` readout (`zIndex: 110`) and Layer 4 cursor reticle unobstructed above all sheets.
