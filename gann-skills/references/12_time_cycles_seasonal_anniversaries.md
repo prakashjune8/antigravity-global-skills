@@ -80,16 +80,17 @@ Gann tracked **8 fixed solar-year turning windows** (allowing `±1–2` trading 
 ## 5. Dual X-Axis Display Modes, Color-Coded Highlights & Guardrails
 
 1. **Dual X-Axis Time Display (Inside `🗂 Overlays ▾`)**:
-   - **`T+no Only`**: Displays clean elapsed grid-column units from origin (`0" [T+0]`, `1" [T+8]`, etc.).
-   - **`Calendar Dates`**: Displays collision-safe calendar date labels (automatically spaced by minimum pixel gap so labels never overlap at any zoom level).
-   - **`T+no + Key Dates`**: Keeps the clean `T+no` baseline AND stamps color-coded calendar date pills ONLY on active highlighted important dates.
-   - **Always-On Cursor Readout**: Hovering anywhere on the chart always displays **both exact `T+no` and exact Calendar Date** in the floating crosshair badge and active X-axis cursor tag.
-2. **Color-Coded Important Date Categories (Individual ON/OFF Toggles in `🗂 Overlays ▾`)**:
-   - **Short-Term Corrections** (`7..90d` from active seed): `#D97706` (Orange)
-   - **Seasonal Change Dates** (`Mar 21, Jun 21-22, Sep 23, Dec 21-22` + `Feb 5, May 6, Aug 8, Nov 8`): `#059669` (Green)
-   - **Anniversary Dates** (`365`-day echoes `±1–2d` from manual seeds): `#2563EB` (Blue)
-   - **Long-Duration Cycles** (`120, 144, 180, 270, 360d`): `#7C3AED` (Violet)
-   - **Custom Pinned Dates** (user-added `YYYY-MM-DD` dates): `#0D9488` (Teal)
+   - **`T+no Only`**: Displays clean elapsed grid-column units from origin (`0" [T+0]`, `1" [T+8]`, etc.) with subtle colored axis tick caps for enabled date categories.
+   - **`Calendar Dates`**: Displays collision-safe calendar date labels alongside priority-ordered color-coded pills for active highlighted dates (zero label overlap at any zoom level).
+   - **`T+no + Key Dates`**: Keeps the clean `T+no` baseline AND stamps color-coded calendar date pills on active highlighted important dates.
+   - **Always-On Cursor Readout**: Hovering anywhere on the chart always displays **exact `T+no`, exact Calendar Date, AND any active cycle tag(s)** (`Seasonal`, `Anniversary`, `Long-Duration`, `Short-Term`, `Pinned`) in both the floating crosshair HUD badge and the top/bottom axis cursor tag.
+2. **Color-Coded Important Date Categories (Individual ON/OFF Toggles with Live Match Counts in `🗂 Overlays ▾`)**:
+   - **Seasonal Change Dates** (`#059669` Green — ON by default): `Mar 21, Jun 21-22, Sep 23, Dec 21-22` (cardinal) + `Feb 5, May 6, Aug 8, Nov 8` (45° mid-points) across every year covered by the loaded dataset, snapping weekend/holiday dates to the nearest trading session bar (`±2d` on `1D`, `±4d` on `1W`, `±16d` on `1M`).
+   - **Anniversary Dates** (`#2563EB` Blue — ON by default): `+365 / +730 / +1095d` multi-year forward echoes (and historical backward echoes when anchored to a later manual seed) with `±1–2d` session snap tolerance (`1M → 1W → 1D`).
+   - **Long-Duration Cycles** (`#7C3AED` Violet — ON by default): `120, 144, 180, 270, 360` calendar days plus multi-year structural marks (`540d`, `720d/2Y`, `1080d/3Y`, `1800d/5Y`, `7Y`, `10Y`).
+   - **Short-Term Corrections** (`#D97706` Orange — optional toggle): `7, 9, 11, 13, 18, 22, 27, 30, 33, 45, 52, 60, 90` calendar days from active manual seeds.
+   - **Custom Pinned Dates** (`#0D9488` Teal — ON by default): user-added `YYYY-MM-DD` dates.
+   - **Confluence & Priority Protection**: Multiple categories landing on the same trading bar are preserved together in the hover readout; visual pill/badge collision priority (`Pinned > Anniversary > Long-Duration > Seasonal > Short-Term`) ensures major Seasonal, Anniversary, and Long-Duration markers are never crowded out by denser short-term counts.
 3. **Non-Negotiable Project & Market Guardrails**:
    - **Indian Markets Only**: NSE/BSE indices, Nifty 50 options, MCX energy (Crude Oil, Natural Gas), and MCX base metals (Copper, Zinc, Aluminium, Lead) — **strictly excluding gold, silver, and bullion**.
    - **Drafting Geometry**: Origin permanently fixed at `(0, 0)` in Quadrant I (`+x >= 0, +y >= 0`), strictly non-negative prices (`>= 0`), `+10%` dynamic upper ceiling headroom, `20%` bottom viewport cushion below `0`, custom `₹/sq` scale input lock, top-layer `BASE-UNIT (1/8" SQ)` corner readout, and untouched manual `(time, price)` seeds.
