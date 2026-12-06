@@ -30,20 +30,36 @@ Gann tracked **10 fixed solar-year seasonal warning windows** (allowing `±1–2
 | Date | Seasonal Role | Engine Tag |
 | :--- | :--- | :--- |
 | **January 5–6** | Post-New-Year & Early-January annual opening range turning window | `Jan 5-6 (Seas)` |
-| **February 5** | `315°` cross-quarter midpoint (Winter Solstice → Vernal Equinox) | `Feb 5 (45°)` |
-| **May 6** | `45°` cross-quarter midpoint (Vernal Equinox → Summer Solstice) | `May 6 (45°)` |
+| **February 5** | `315°` cross-quarter midpoint (Winter Solstice → Vernal Equinox) | `Feb 4-5 (7/8)` |
+| **May 6** | `45°` cross-quarter midpoint (Vernal Equinox → Summer Solstice) | `May 5-6 (1/8)` |
 | **July 7** | Mid-year / post-solstice summer inflection window | `Jul 7 (Seas)` |
-| **August 8** | `135°` cross-quarter midpoint (Summer Solstice → Autumnal Equinox) | `Aug 8 (45°)` |
-| **November 8** | `225°` cross-quarter midpoint (Autumnal Equinox → Winter Solstice) | `Nov 8 (45°)` |
+| **August 8** | `135°` cross-quarter midpoint (Summer Solstice → Autumnal Equinox) | `Aug 8 (3/8)` |
+| **November 8** | `225°` cross-quarter midpoint (Autumnal Equinox → Winter Solstice) | `Nov 8 (5/8)` |
+
+### C. March 21-Anchored Natural Seasonal Time Periods ("Time Periods, Seasonal and Yearly")
+Gann anchored the natural year to **March 21 (Vernal Equinox = 0)** and divided the 365-day seasonal cycle into exact harmonic spans:
+
+| Natural Seasonal Span | Year Fraction | Boundary Date Tag (`#059669`) |
+| :--- | :---: | :--- |
+| **Mar 21 – May 5** | **`1/8`** | `May 5-6 (1/8)` |
+| **May 6 – Jun 20** | **`1/4`** | `Jun 20-22 (1/4 Sol)` |
+| **Jun 21 – Jul 23** | **`1/3`** | `Jul 23 (1/3)` |
+| **Jul 24 – Aug 8** | **`3/8`** | `Aug 8 (3/8)` |
+| **Aug 9 – Sep 23** | **`1/2`** | `Sep 23 (1/2 Eq)` |
+| **Sep 24 – Nov 8** | **`5/8`** | `Nov 8 (5/8)` |
+| **Nov 8 – Nov 22** | **`2/3`** | `Nov 22 (2/3)` |
+| **Nov 23 – Feb 4** | **`7/8`** | `Feb 4-5 (7/8)` |
+| **Feb 5 – Mar 20** | **`1` Seasonal Year** | `Mar 20 (1 Yr)` |
 
 ---
 
-## 2. Full 30°-to-360° Calendar-Day Projections & Micro Sub-Checkpoints
+## 2. Full 30°-to-360° Calendar-Day Projections, Micro Sub-Checkpoints & 1/16th Year Rule
 
 Measure elapsed **calendar days** forward from manually anchored major tops and bottoms (`1M → 1W → 1D` seeds, with **zero auto-seed overrides**):
 
-### A. Micro Sub-Checkpoints (Short-Term Watch Points)
-- **`7`, `10`, `14`, `20`, `21` calendar days** from major highs/lows (`7d` = 1 week, `10d` = decan, `14d` = 2 weeks, `20d–21d` = 3-week / lunar-month inflection).
+### A. Micro Sub-Checkpoints & 1/16th Year (`~23`-Day / 3–4 Week) Counter-Trend Rule
+- **`7`, `10`, `14`, `20`, `21` calendar days** from major highs/lows (`7d` = 1 week, `10d` = decan, `14d` = 2 weeks, `20d–21d` = 3-week inflection).
+- **`~23` calendar days (`1/16` of a year / 3–4 weeks — `23d (1/16 Yr)`)**: Gann's classic counter-trend reaction/rally rule. Normal bull-market reactions and bear-market rallies frequently run **3 to 4 weeks (`~23` calendar days)** before either resuming the primary trend or signaling a deeper time overbalance if the counter-trend extends cleanly past it.
 - Plus **`45` days (`1/8` year)** and **`52` days** (weekly-square echo).
 
 ### B. Complete 30°-Step Calendar-Day / Degree Wheel (`30` to `360`)
